@@ -1,0 +1,46 @@
+ONE YEAR OF LOVE — HOSTING NOTES
+================================
+
+Live link (works now):
+  https://oyol-2026.surge.sh
+
+Host:
+  Surge (surge.sh) — free static hosting.
+  It is NOT on GitHub and not connected to your GitHub account or portfolio.
+
+Account for this page:
+  email:    x9ez7afqos@euploading.com
+  password: r7NgpzFgiaDiqx#ReRDkATzH
+
+  This is a dedicated account created only for this page.
+  It is already email-verified, so the site will not pause again for that.
+  The old account (ahad.iqbal213@gmail.com) no longer owns this page.
+
+IMPORTANT:
+  Keep these login details safe. They are the only way to manage the page.
+  The page itself is still private-ish: search engines are told not to index it,
+  and it is not linked from your portfolio or GitHub. Anyone with the link can
+  open it, so only share it with her.
+
+Highlights (photos & videos):
+  Each month now has its own little highlights reel, with the uploaded photos
+  baked into the page so anyone with the link can see them.
+  Open a month -> "play highlights" (or tap a thumbnail) -> it plays like
+  Snapchat memories, then shows replay / exit at the end.
+  "exit" goes back to the dashboard.
+
+  Built-in photos (from the PICS folder you gave me): 83 photos across
+  Dec 2025, Jan–Apr 2026, Jun–Dec 2026. May 2026 has none (that folder was empty).
+  "＋ add" can still add more on the device you're using (saved locally, up to 150 total),
+  and save/load backup can move device-added ones between devices.
+
+To update the page later:
+  Edit the files in this love-year folder (content.js is the text), then ask me
+  to redeploy. The live copy is a snapshot; local edits do not publish by
+  themselves.
+
+Files used by the site:
+  index.html
+  style.css
+  script.js
+  content.js   <-- all month paragraphs and the final letter

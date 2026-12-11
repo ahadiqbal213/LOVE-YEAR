@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>One Year of Love</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#241a38">
+  <meta name="description" content="One year of love — a little collection of our months.">
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23efe6ff'/%3E%3Cpath d='M32 50s-16-9.6-16-21a9 9 0 0 1 16-5.6A9 9 0 0 1 48 29c0 11.4-16 21-16 21z' fill='%238a6ad6'/%3E%3C/svg%3E">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- dark lavender veil, fades away on open -->
+  <div class="veil" aria-hidden="true"></div>
+
+  <main class="app">
+
+    <!-- INTRO: heart forms from pieces -->
+    <section class="screen intro" id="intro">
+      <canvas id="heart" aria-hidden="true"></canvas>
+      <div class="spark-layer" id="sparkLayer" aria-hidden="true"></div>
+
+      <button class="sign" id="memoriesSign" aria-label="Make a little wish" title="highlights live inside each month">
+        <span class="sign-halo" aria-hidden="true"></span>
+        <span class="sign-orbit" aria-hidden="true"></span>
+        <svg class="sign-star" viewBox="0 0 64 64" aria-hidden="true">
+          <defs>
+            <radialGradient id="starGrad" cx="46%" cy="40%" r="62%">
+              <stop offset="0%" stop-color="#ffffff"/>
+              <stop offset="38%" stop-color="#f3e9ff"/>
+              <stop offset="72%" stop-color="#cbb2ff"/>
+              <stop offset="100%" stop-color="#9d7ae6"/>
+            </radialGradient>
+          </defs>
+          <path d="M32 3.5c2.6 14.4 10.1 22 25 24.6v.8C42.1 31.5 34.6 39.1 32 53.5h-.8C28.6 39.1 21.1 31.5 6.2 28.9v-.8C21.1 25.5 28.6 17.9 31.2 3.5z" fill="url(#starGrad)"/>
+          <circle cx="47" cy="13" r="2.1" fill="#fff" opacity=".9"/>
+          <circle cx="14" cy="46" r="1.5" fill="#fff" opacity=".75"/>
+        </svg>
+      </button>
+
+      <div class="intro-copy">
+        <h1 class="script">one year of love</h1>
+        <p class="hint"><span class="hint-dot" aria-hidden="true"></span> tap the heart</p>
+      </div>
+    </section>
+
+    <!-- HUB: months in a column + the letter -->
+    <section class="screen hub" id="hub" aria-hidden="true">
+
+      <header class="hub-top">
+        <button class="icon-btn" id="backBtn" aria-label="Back to the heart">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <div class="hub-title">
+          <span class="script small">our year</span>
+          <span class="hub-range">Dec 2025 — Dec 2026</span>
+        </div>
+        <button class="hub-orn" id="surpriseBtn" aria-label="Open a random month" title="surprise me">
+          <span aria-hidden="true">♡</span>
+        </button>
+      </header>
+
+      <main class="months" id="monthsList" aria-label="Our months"></main>
+
+      <section class="letter" aria-label="Our letter">
+        <div class="letter-sign" aria-hidden="true">
+          <span class="letter-sign-glow"></span>
+          <span class="infinity">∞</span>
+        </div>
+        <div class="letter-body" id="letterBody"></div>
+      </section>
+    </section>
+
+  </main>
+
+  <!-- MONTH SHEET -->
+  <div class="sheet" id="sheet" aria-hidden="true">
+    <div class="sheet-backdrop" data-close="1"></div>
+    <article class="sheet-panel" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+      <span class="sheet-grab" aria-hidden="true"></span>
+      <button class="sheet-x" id="sheetClose" aria-label="Close month">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+      <p class="sheet-kicker" id="sheetKicker"></p>
+      <h2 class="script sheet-title" id="sheetTitle"></h2>
+      <p class="sheet-sub" id="sheetSub"></p>
+
+      <!-- highlights for this month only -->
+      <section class="month-hl" id="monthHl" aria-label="Highlights for this month">
+        <div class="mh-head">
+          <span class="mh-title"><span class="mh-spark" aria-hidden="true">✦</span> highlights</span>
+          <span class="mh-count" id="mhCount"></span>
+        </div>
+        <div class="mh-strip" id="mhStrip" hidden></div>
+        <div class="mh-row">
+          <button class="mh-play" id="mhPlay" type="button">
+            <span class="mh-play-icon" aria-hidden="true">▶</span>
+            <span class="mh-play-copy">
+              <span class="mh-play-main">play highlights</span>
+              <span class="mh-play-sub" id="mhSub">photos &amp; videos</span>
+            </span>
+          </button>
+          <button class="mh-add" id="mhAdd" type="button">＋ add</button>
+        </div>
+        <div class="mh-tools">
+          <button class="mh-tool" id="mhExport" type="button">save backup</button>
+          <button class="mh-tool" id="mhImport" type="button">load backup</button>
+        </div>
+      </section>
+
+      <div class="sheet-text">
+        <div class="sheet-love" id="sheetLove" aria-hidden="true"></div>
+        <div class="sheet-body" id="sheetBody"></div>
+      </div>
+      <nav class="sheet-nav" aria-label="Months">
+        <button class="sheet-arrow" id="sheetPrev" aria-label="Previous month">‹</button>
+        <span class="sheet-step" id="sheetStep"></span>
+        <button class="sheet-arrow" id="sheetNext" aria-label="Next month">›</button>
+      </nav>
+    </article>
+  </div>
+
+  <!-- STORY PLAYER -->
+  <div class="story" id="story" aria-hidden="true">
+    <div class="story-bars" id="storyBars"></div>
+
+    <button class="story-sound" id="storySound" hidden>
+      <span aria-hidden="true">🔇</span> tap for sound
+    </button>
+
+    <button class="story-x" id="storyClose" aria-label="Close memories">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+
+    <div class="story-stage" id="storyStage"></div>
+
+    <div class="story-zones">
+      <button class="zone prev" id="zonePrev" aria-label="Previous memory"></button>
+      <button class="zone next" id="zoneNext" aria-label="Next memory"></button>
+    </div>
+
+    <div class="story-foot">
+      <span class="story-date" id="storyDate"></span>
+      <button class="story-add" id="storyAdd" aria-label="Add photos or videos">
+        <span aria-hidden="true">＋</span> add
+      </button>
+      <span class="story-count" id="storyCount"></span>
+    </div>
+
+    <!-- shown when the last memory finishes -->
+    <div class="story-end" id="storyEnd" aria-hidden="true">
+      <div class="story-end-card">
+        <span class="story-end-orn" aria-hidden="true">✦</span>
+        <span class="script story-end-title">that was us</span>
+        <p class="story-end-sub" id="storyEndSub">our memories</p>
+        <div class="story-end-actions">
+          <button class="end-btn" id="storyReplay">
+            <span class="end-btn-main">replay</span>
+            <span class="end-btn-sub">this month again</span>
+          </button>
+          <button class="end-btn ghost" id="storyExit">
+            <span class="end-btn-main">exit</span>
+            <span class="end-btn-sub">back to dashboard</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <input class="visually-hidden" type="file" id="hlInput" accept="image/*,video/*" multiple>
+  <input class="visually-hidden" type="file" id="hlBackupInput" accept="application/json,.json">
+
+  <script src="content.js"></script>
+  <script src="builtin-memories.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
